@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller Práctico – Capítulo 2: Para Reflexionar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold-main: #c88d22;
+    --gold-bright: #f5b942;
+    --gold-soft: #fff6df;
+    --gold-border: #e5c687;
+    --coral-warm: #f38b6b;
+    --sky-soft: #e6f2fa;
+    --ink-dark: #1d2b3a;
+    --ink-muted: #516070;
+    --bg-cream: #fffbf2;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fff5dc 0%, #ffe6d5 38%, #e4f2fb 72%, #fff8e6 100%);
+    background-size: 300% 300%;
+    animation: bgAura 16s ease infinite;
+    color: var(--ink-dark);
+    padding: 28px 16px 60px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  @keyframes bgAura {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Destellos y estrellas flotantes de fondo */
+  .ambient-sparkles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .sparkle-dot {
+    position: absolute;
+    color: #e4a125;
+    font-size: 16px;
+    opacity: 0;
+    animation: floatSparkle var(--dur, 7s) ease-in-out infinite;
+    animation-delay: var(--del, 0s);
+    text-shadow: 0 0 10px rgba(245, 185, 66, 0.85);
+  }
+
+  @keyframes floatSparkle {
+    0%, 100% { transform: translateY(0) scale(0.7) rotate(0deg); opacity: 0.15; }
+    50% { transform: translateY(-22px) scale(1.25) rotate(25deg); opacity: 0.9; }
+  }
+
+  /* Tarjeta Principal */
+  .sheet {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+    margin: 0 auto;
+    background: rgba(255, 253, 248, 0.96);
+    border: 2px solid var(--gold-border);
+    border-radius: 26px;
+    padding: 36px 32px 34px;
+    box-shadow:
+      0 20px 55px rgba(180, 125, 35, 0.14),
+      0 0 32px rgba(245, 185, 66, 0.25),
+      inset 0 0 0 5px rgba(255, 246, 223, 0.8);
+    animation: cardEntrance 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes cardEntrance {
+    from { opacity: 0; transform: translateY(20px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Cabecera del Taller */
+  .header-box {
+    text-align: center;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(90deg, #fff4d4, #ffe8be, #fff4d4);
+    background-size: 200% auto;
+    animation: shimmerGold 4s linear infinite;
+    border: 1.5px solid #e2b857;
+    color: #9b670e;
+    font-weight: 800;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(226, 184, 87, 0.28);
+    margin-bottom: 14px;
+  }
+
+  @keyframes shimmerGold {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  h1.main-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.85rem, 4.5vw, 2.55rem);
+    font-weight: 800;
+    color: #162638;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+    text-shadow: 0 2px 12px rgba(245, 185, 66, 0.25);
+  }
+
+  .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.38rem;
+    font-weight: 700;
+    color: #9d6812;
+    margin-bottom: 10px;
+  }
+
+  .ornament {
+    color: var(--gold-main);
+    font-size: 1.25rem;
+    letter-spacing: 0.25em;
+    margin: 8px 0 14px;
+    animation: pulseGlow 2.8s ease-in-out infinite;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.78; transform: scale(1); text-shadow: 0 0 6px rgba(245, 185, 66, 0.3); }
+    50% { opacity: 1; transform: scale(1.06); text-shadow: 0 0 16px rgba(245, 185, 66, 0.85); }
+  }
+
+  .intro-text {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--ink-dark);
+    max-width: 630px;
+    margin: 0 auto 10px;
+  }
+
+  .sub-instruction {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    margin-bottom: 18px;
+  }
+
+  /* Barra de Control de Voz (4 Voces + Lectura completa) */
+  .voice-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(180deg, #fffaf0 0%, #fff2d9 100%);
+    border: 1.5px solid #e7c887;
+    border-radius: 18px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 18px rgba(200, 141, 34, 0.12);
+  }
+
+  .voice-group {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #e2c588;
+    border-radius: 999px;
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .voice-pill {
+    border: none;
+    background: transparent;
+    color: #6b5327;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .voice-pill.active {
+    background: linear-gradient(135deg, #f6be4f, #d6931e);
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(245, 185, 66, 0.7);
+  }
+
+  /* Botones luminosos */
+  .glow-btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1.5px solid #e0b458;
+    background: linear-gradient(135deg, #fffdf8 0%, #fff3d6 100%);
+    color: #7c5108;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 3px 10px rgba(214, 147, 30, 0.14);
+  }
+
+  .glow-btn::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 40%;
+    height: 200%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+    transform: rotate(25deg);
+    transition: left 0.55s ease;
+  }
+
+  .glow-btn:hover {
+    transform: translateY(-2px);
+    border-color: #f5b942;
+    box-shadow: 0 0 18px rgba(245, 185, 66, 0.65), 0 6px 14px rgba(200, 141, 34, 0.2);
+  }
+
+  .glow-btn:hover::after {
+    left: 130%;
+  }
+
+  .glow-btn.speaking {
+    background: linear-gradient(135deg, #f7c152, #d99116);
+    color: #fff;
+    border-color: #fff2cc;
+    box-shadow: 0 0 22px rgba(245, 185, 66, 0.95);
+    animation: btnPulse 1.2s infinite;
+  }
+
+  @keyframes btnPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+
+  /* Barra de Progreso */
+  .progress-wrap {
+    margin-bottom: 22px;
+    background: #fff8ea;
+    border: 1px solid #ebd19a;
+    border-radius: 14px;
+    padding: 10px 14px;
+  }
+
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #8c5d0c;
+    margin-bottom: 6px;
+  }
+
+  .progress-track {
+    height: 9px;
+    background: #f3e4c3;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #f38b6b, #f5b942, #ffd97d);
+    border-radius: 999px;
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 0 12px rgba(245, 185, 66, 0.8);
+  }
+
+  /* Tarjetas de Preguntas */
+  .questions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .q-card {
+    background: #ffffff;
+    border: 1.5px solid #ead3a1;
+    border-radius: 18px;
+    padding: 18px 20px;
+    transition: all 0.35s ease;
+    position: relative;
+    box-shadow: 0 6px 18px rgba(30, 45, 65, 0.04);
+  }
+
+  .q-card:hover {
+    border-color: #e6b450;
+    box-shadow: 0 10px 26px rgba(214, 147, 30, 0.14);
+    transform: translateY(-2px);
+  }
+
+  .q-card.answered {
+    border-color: #e5a935;
+    background: linear-gradient(180deg, #ffffff 0%, #fffaf0 100%);
+    box-shadow: 0 0 22px rgba(245, 185, 66, 0.28);
+  }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .q-title-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+  }
+
+  .q-num {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f6be4f, #c88719);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(200, 135, 25, 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .q-card.answered .q-num {
+    box-shadow: 0 0 16px rgba(245, 185, 66, 0.9);
+    transform: scale(1.08);
+  }
+
+  .q-label {
+    font-weight: 700;
+    font-size: 0.98rem;
+    line-height: 1.45;
+    color: var(--ink-dark);
+    padding-top: 3px;
+  }
+
+  .q-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  textarea.reflection-input {
+    width: 100%;
+    min-height: 82px;
+    border: 1.5px solid #e6d6b5;
+    border-radius: 13px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: var(--ink-dark);
+    background: #fffdf9;
+    resize: vertical;
+    transition: all 0.25s ease;
+  }
+
+  textarea.reflection-input:focus {
+    outline: none;
+    border-color: #e5a935;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(245, 185, 66, 0.22);
+  }
+
+  /* Frase Cierre Luminosa */
+  .quote-card {
+    margin-top: 24px;
+    background: linear-gradient(135deg, #fff8e6 0%, #ffefe4 50%, #edf6fc 100%);
+    border: 1.5px solid #e3be73;
+    border-radius: 20px;
+    padding: 22px 20px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(214, 147, 30, 0.14);
+  }
+
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 1.42rem;
+    color: #192b3d;
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+
+  /* Bloque de Envío a Angélica */
+  .send-panel {
+    margin-top: 22px;
+    background: linear-gradient(180deg, #fffdf8 0%, #fff6e3 100%);
+    border: 1.5px solid #e3bf76;
+    border-radius: 20px;
+    padding: 22px 20px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(200, 141, 34, 0.12);
+  }
+
+  .send-title {
+    font-weight: 800;
+    font-size: 0.98rem;
+    color: #8f5d0a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .student-fields {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .student-fields input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #e0c389;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--ink-dark);
+    background: #ffffff;
+    transition: all 0.25s ease;
+  }
+
+  .student-fields input:focus {
+    outline: none;
+    border-color: #e5a935;
+    box-shadow: 0 0 0 4px rgba(245, 185, 66, 0.22);
+  }
+
+  .send-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .btn-email {
+    background: linear-gradient(135deg, #16283d 0%, #244263 100%);
+    color: #ffffff;
+    border: 1.5px solid #355c87;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.86rem;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 18px rgba(22, 40, 61, 0.28);
+    transition: all 0.25s ease;
+  }
+
+  .btn-email:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 22px rgba(72, 149, 239, 0.55), 0 8px 20px rgba(22, 40, 61, 0.35);
+  }
+
+  .btn-wa {
+    background: linear-gradient(135deg, #e07a5f 0%, #d95d39 100%);
+    color: #ffffff;
+    border: 1.5px solid #f4a28c;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.86rem;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 18px rgba(217, 93, 57, 0.28);
+    transition: all 0.25s ease;
+  }
+
+  .btn-wa:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 22px rgba(243, 139, 107, 0.75), 0 8px 20px rgba(217, 93, 57, 0.35);
+  }
+
+  .secondary-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin-top: 18px;
+  }
+
+  /* Partículas al escribir */
+  .burst-star {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 16px;
+    animation: burstFly 0.85s ease-out forwards;
+  }
+
+  @keyframes burstFly {
+    0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.35); }
+  }
+
+  @media (max-width: 640px) {
+    .sheet { padding: 24px 16px; }
+    .q-header { flex-direction: column; }
+    .student-fields { grid-template-columns: 1fr; }
+    .btn-email, .btn-wa { width: 100%; justify-content: center; }
+  }
+
+  @media print {
+    body { background: #fff !important; padding: 0; }
+    .ambient-sparkles, .voice-toolbar, .q-actions, .send-buttons, .secondary-actions, .footer-note { display: none !important; }
+    .sheet { box-shadow: none; border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient-sparkles" id="sparkles"></div>
+
+<main class="sheet">
+  <header class="header-box">
+    <div class="pill-badge">✦ Taller Práctico – Capítulo 2 ✦</div>
+    <h1 class="main-title">PARA REFLEXIONAR</h1>
+    <p class="subtitle">La transformación humana como camino a la felicidad</p>
+    <div class="ornament">❧ ♡ ❧</div>
+    <p class="intro-text">
+      Este taller te invita a mirar tu vida con nuevos ojos, reconocer tus avances y descubrir qué cambios puedes hacer hoy para acercarte a la vida que deseas.
+    </p>
+    <p class="sub-instruction">
+      Tómate unos minutos para pensar en estas preguntas. <em>Si lo deseas, escribe tus respuestas.</em>
+    </p>
+  </header>
+
+  <!-- Selector de 4 Voces y Lectura -->
+  <section class="voice-toolbar" aria-label="Controles de audio y voz">
+    <div class="voice-group" role="group" aria-label="Idioma">
+      <button type="button" class="voice-pill active" id="langEs" onclick="setLang('es')">🇪🇸 Español</button>
+      <button type="button" class="voice-pill" id="langEn" onclick="setLang('en')">🇺🇸 English</button>
+    </div>
+    <div class="voice-group" role="group" aria-label="Voz">
+      <button type="button" class="voice-pill active" id="genderF" onclick="setGender('F')">👩 Mujer</button>
+      <button type="button" class="voice-pill" id="genderM" onclick="setGender('M')">👨 Hombre</button>
+    </div>
+    <button type="button" class="glow-btn" id="btnReadAll" onclick="readFullWorkshop(this)">
+      🔊 Escuchar todo el taller
+    </button>
+    <button type="button" class="glow-btn" onclick="stopSpeech()">
+      ⏹ Detener voz
+    </button>
+  </section>
+
+  <!-- Barra de Progreso -->
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span>✨ Tu avance de reflexión</span>
+      <span id="progressText">0 de 5 respondidas</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- Preguntas del Taller -->
+  <section class="questions-list">
+    <article class="q-card" id="card1">
+      <div class="q-header">
+        <div class="q-title-wrap">
+          <div class="q-num">1</div>
+          <label class="q-label" for="q1">¿Qué significa para mí la transformación personal?</label>
+        </div>
+        <div class="q-actions">
+          <button type="button" class="glow-btn" onclick="speakText('1. ¿Qué significa para mí la transformación personal?', this)">🔊 Pregunta</button>
+          <button type="button" class="glow-btn" onclick="speakAnswer('q1', this)">🗣️ Mi respuesta</button>
+        </div>
+      </div>
+      <textarea class="reflection-input" id="q1" placeholder="Escribe aquí tu reflexión..."></textarea>
+    </article>
+
+    <article class="q-card" id="card2">
+      <div class="q-header">
+        <div class="q-title-wrap">
+          <div class="q-num">2</div>
+          <label class="q-label" for="q2">¿Qué cambios positivos reconozco en mí en los últimos años?</label>
+        </div>
+        <div class="q-actions">
+          <button type="button" class="glow-btn" onclick="speakText('2. ¿Qué cambios positivos reconozco en mí en los últimos años?', this)">🔊 Pregunta</button>
+          <button type="button" class="glow-btn" onclick="speakAnswer('q2', this)">🗣️ Mi respuesta</button>
+        </div>
+      </div>
+      <textarea class="reflection-input" id="q2" placeholder="Escribe aquí tu reflexión..."></textarea>
+    </article>
+
+    <article class="q-card" id="card3">
+      <div class="q-header">
+        <div class="q-title-wrap">
+          <div class="q-num">3</div>
+          <label class="q-label" for="q3">¿Qué hábitos, pensamientos o actitudes necesito soltar para seguir avanzando?</label>
+        </div>
+        <div class="q-actions">
+          <button type="button" class="glow-btn" onclick="speakText('3. ¿Qué hábitos, pensamientos o actitudes necesito soltar para seguir avanzando?', this)">🔊 Pregunta</button>
+          <button type="button" class="glow-btn" onclick="speakAnswer('q3', this)">🗣️ Mi respuesta</button>
+        </div>
+      </div>
+      <textarea class="reflection-input" id="q3" placeholder="Escribe aquí tu reflexión..."></textarea>
+    </article>
+
+    <article class="q-card" id="card4">
+      <div class="q-header">
+        <div class="q-title-wrap">
+          <div class="q-num">4</div>
+          <label class="q-label" for="q4">¿Cómo imagino mi vida si completo este proceso de transformación?</label>
+        </div>
+        <div class="q-actions">
+          <button type="button" class="glow-btn" onclick="speakText('4. ¿Cómo imagino mi vida si completo este proceso de transformación?', this)">🔊 Pregunta</button>
+          <button type="button" class="glow-btn" onclick="speakAnswer('q4', this)">🗣️ Mi respuesta</button>
+        </div>
+      </div>
+      <textarea class="reflection-input" id="q4" placeholder="Escribe aquí tu reflexión..."></textarea>
+    </article>
+
+    <article class="q-card" id="card5">
+      <div class="q-header">
+        <div class="q-title-wrap">
+          <div class="q-num">5</div>
+          <label class="q-label" for="q5">¿Qué pequeña acción puedo realizar esta semana para acercarme a la felicidad que deseo?</label>
+        </div>
+        <div class="q-actions">
+          <button type="button" class="glow-btn" onclick="speakText('5. ¿Qué pequeña acción puedo realizar esta semana para acercarme a la felicidad que deseo?', this)">🔊 Pregunta</button>
+          <button type="button" class="glow-btn" onclick="speakAnswer('q5', this)">🗣️ Mi respuesta</button>
+        </div>
+      </div>
+      <textarea class="reflection-input" id="q5" placeholder="Escribe aquí tu reflexión..."></textarea>
+    </article>
+  </section>
+
+  <!-- Cita Inspiradora -->
+  <section class="quote-card">
+    <p class="quote-text">“Cada pequeña transformación interior nos acerca a una vida más plena y feliz.”</p>
+    <div class="ornament" style="margin: 4px 0 12px;">❧ ♡ ❧</div>
+    <button type="button" class="glow-btn" onclick="speakText('Cada pequeña transformación interior nos acerca a una vida más plena y feliz.', this)">
+      🔊 Escuchar frase
+    </button>
+  </section>
+
+  <!-- Panel de Envío a Angélica -->
+  <section class="send-panel">
+    <div class="send-title">✨ Enviar mi reflexión terminada a Angélica ✨</div>
+    <div class="student-fields">
+      <input type="text" id="studentName" placeholder="Nombre completo *" required>
+      <input type="date" id="studentDate">
+    </div>
+    <div class="send-buttons">
+      <button type="button" class="btn-email" onclick="sendEmail()">📥 1. ENVIAR AL CORREO</button>
+      <button type="button" class="btn-wa" onclick="sendWhatsApp()">📲 2. AVISAR POR WHATSAPP</button>
+    </div>
+    <div class="secondary-actions">
+      <button type="button" class="glow-btn" onclick="window.print()">✨ Guardar o Imprimir mi reflexión ✨</button>
+      <button type="button" class="glow-btn" onclick="resetForm()">↺ Reiniciar</button>
+    </div>
+  </section>
+
+  <p class="footer-note">Cuando termines, cierra esta ventana para volver a tu libro.</p>
+</main>
+
+<script>
+  const STORAGE_KEY = 'taller_cap2_para_reflexionar_v1';
+  let currentLang = 'es';
+  let currentGender = 'F';
+  let activeBtn = null;
+
+  // Destellos ambientales
+  const sparkleContainer = document.getElementById('sparkles');
+  const symbols = ['✦', '✨', '✧', '⋆'];
+  for (let i = 0; i < 22; i++) {
+    const el = document.createElement('span');
+    el.className = 'sparkle-dot';
+    el.textContent = symbols[i % symbols.length];
+    el.style.left = Math.random() * 100 + '%';
+    el.style.top = Math.random() * 100 + '%';
+    el.style.setProperty('--dur', (5 + Math.random() * 6) + 's');
+    el.style.setProperty('--del', (Math.random() * 5) + 's');
+    sparkleContainer.appendChild(el);
+  }
+
+  // Fecha actual por defecto
+  const dateInput = document.getElementById('studentDate');
+  if (dateInput && !dateInput.value) {
+    dateInput.value = new Date().toISOString().split('T')[0];
+  }
+
+  // Cargar autoguardado
+  function loadSaved() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      ['q1', 'q2', 'q3', 'q4', 'q5', 'studentName'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && saved[id]) el.value = saved[id];
+      });
+      if (saved.studentDate) dateInput.value = saved.studentDate;
+    } catch (e) {}
+    updateProgress();
+  }
+
+  function saveState() {
+    const data = {
+      q1: document.getElementById('q1').value,
+      q2: document.getElementById('q2').value,
+      q3: document.getElementById('q3').value,
+      q4: document.getElementById('q4').value,
+      q5: document.getElementById('q5').value,
+      studentName: document.getElementById('studentName').value,
+      studentDate: document.getElementById('studentDate').value
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    updateProgress();
+  }
+
+  function updateProgress() {
+    let count = 0;
+    for (let i = 1; i <= 5; i++) {
+      const val = document.getElementById('q' + i).value.trim();
+      const card = document.getElementById('card' + i);
+      if (val.length > 0) {
+        count++;
+        card.classList.add('answered');
+      } else {
+        card.classList.remove('answered');
+      }
+    }
+    document.getElementById('progressText').textContent = `${count} de 5 respondidas`;
+    document.getElementById('progressFill').style.width = `${(count / 5) * 100}%`;
+  }
+
+  function burstSparkles(el) {
+    const rect = el.getBoundingClientRect();
+    const icons = ['✨', '✦', '💛', '⭐'];
+    for (let i = 0; i < 6; i++) {
+      const s = document.createElement('span');
+      s.className = 'burst-star';
+      s.textContent = icons[i % icons.length];
+      s.style.left = (rect.left + Math.random() * rect.width) + 'px';
+      s.style.top = (rect.top + 10) + 'px';
+      s.style.setProperty('--dx', ((Math.random() - 0.5) * 90) + 'px');
+      s.style.setProperty('--dy', (-35 - Math.random() * 45) + 'px');
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 900);
+    }
+  }
+
+  ['q1', 'q2', 'q3', 'q4', 'q5'].forEach(id => {
+    const ta = document.getElementById(id);
+    let wasEmpty = !ta.value.trim();
+    ta.addEventListener('input', () => {
+      const isNowFilled = ta.value.trim().length > 0;
+      if (wasEmpty && isNowFilled) {
+        burstSparkles(ta);
+      }
+      wasEmpty = !isNowFilled;
+      saveState();
+    });
+  });
+
+  document.getElementById('studentName').addEventListener('input', saveState);
+  document.getElementById('studentDate').addEventListener('change', saveState);
+
+  // Motor de 4 Voces (Español / English + Mujer / Hombre)
+  let voices = [];
+  function loadVoices() {
+    voices = window.speechSynthesis.getVoices();
+  }
+  loadVoices();
+  if (window.speechSynthesis.onvoiceschanged !== undefined) {
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.getElementById('langEs').classList.toggle('active', lang === 'es');
+    document.getElementById('langEn').classList.toggle('active', lang === 'en');
+    stopSpeech();
+  }
+
+  function setGender(gender) {
+    currentGender = gender;
+    document.getElementById('genderF').classList.toggle('active', gender === 'F');
+    document.getElementById('genderM').classList.toggle('active', gender === 'M');
+    stopSpeech();
+  }
+
+  function pickVoice() {
+    if (!voices.length) loadVoices();
+    const isEs = currentLang === 'es';
+    const langPool = voices.filter(v => isEs ? v.lang.toLowerCase().startsWith('es') : v.lang.toLowerCase().startsWith('en'));
+    const femaleHints = ['female', 'mujer', 'paulina', 'monica', 'salome', 'ximena', 'sabina', 'helena', 'laura', 'sofia', 'camila', 'samantha', 'victoria', 'zira', 'google español', 'natural'];
+    const maleHints = ['male', 'hombre', 'jorge', 'diego', 'carlos', 'juan', 'pablo', 'raul', 'andres', 'david', 'mark', 'daniel', 'alex', 'fred'];
+
+    const hints = currentGender === 'F' ? femaleHints : maleHints;
+
+    if (isEs) {
+      const coVoice = langPool.find(v => v.lang.toLowerCase().includes('co') && hints.some(h => v.name.toLowerCase().includes(h)));
+      if (coVoice) return coVoice;
+    }
+
+    const matched = langPool.find(v => hints.some(h => v.name.toLowerCase().includes(h)));
+    return matched || langPool[0] || voices[0] || null;
+  }
+
+  function stopSpeech() {
+    window.speechSynthesis.cancel();
+    if (activeBtn) {
+      activeBtn.classList.remove('speaking');
+      activeBtn = null;
+    }
+  }
+
+  function speakText(text, btn) {
+    stopSpeech();
+    if (!text || !text.trim()) return;
+    if (btn) {
+      activeBtn = btn;
+      btn.classList.add('speaking');
+    }
+
+    const chunks = text.match(/[^.!?]+[.!?]*/g) || [text];
+    let index = 0;
+
+    function speakNext() {
+      if (index >= chunks.length) {
+        if (activeBtn) activeBtn.classList.remove('speaking');
+        activeBtn = null;
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(chunks[index].trim());
+      const chosen = pickVoice();
+      if (chosen) utter.voice = chosen;
+      utter.lang = currentLang === 'es' ? 'es-CO' : 'en-US';
+      utter.pitch = currentGender === 'F' ? 1.08 : 0.88;
+      utter.rate = 0.96;
+      utter.onend = () => {
+        index++;
+        speakNext();
+      };
+      utter.onerror = () => {
+        if (activeBtn) activeBtn.classList.remove('speaking');
+        activeBtn = null;
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    speakNext();
+  }
+
+  function speakAnswer(qId, btn) {
+    const val = document.getElementById(qId).value.trim();
+    if (!val) {
+      speakText(currentLang === 'es' ? 'Aún no has escrito tu respuesta en este espacio.' : 'You have not written your answer in this space yet.', btn);
+      return;
+    }
+    speakText(val, btn);
+  }
+
+  function readFullWorkshop(btn) {
+    const fullText = currentLang === 'es'
+      ? "Taller Práctico, Capítulo 2: Para Reflexionar. La transformación humana como camino a la felicidad. Este taller te invita a mirar tu vida con nuevos ojos, reconocer tus avances y descubrir qué cambios puedes hacer hoy para acercarte a la vida que deseas. Pregunta 1: ¿Qué significa para mí la transformación personal? Pregunta 2: ¿Qué cambios positivos reconozco en mí en los últimos años? Pregunta 3: ¿Qué hábitos, pensamientos o actitudes necesito soltar para seguir avanzando? Pregunta 4: ¿Cómo imagino mi vida si completo este proceso de transformación? Pregunta 5: ¿Qué pequeña acción puedo realizar esta semana para acercarme a la felicidad que deseo? Cada pequeña transformación interior nos acerca a una vida más plena y feliz."
+      : "Practical Workshop, Chapter 2: For Reflection. Human transformation as a path to happiness. This workshop invites you to look at your life with new eyes, recognize your progress, and discover what changes you can make today to move closer to the life you desire. Question 1: What does personal transformation mean to me? Question 2: What positive changes do I recognize in myself in recent years? Question 3: What habits, thoughts, or attitudes do I need to let go of to keep moving forward? Question 4: How do I imagine my life if I complete this transformation process? Question 5: What small action can I take this week to get closer to the happiness I desire? Every small inner transformation brings us closer to a fuller and happier life.";
+    speakText(fullText, btn);
+  }
+
+  // Envío por Correo y WhatsApp a Angélica
+  function buildSummary() {
+    const name = document.getElementById('studentName').value.trim();
+    const date = document.getElementById('studentDate').value;
+    if (!name) {
+      alert('Por favor escribe tu nombre completo antes de enviar tu reflexión.');
+      document.getElementById('studentName').focus();
+      return null;
+    }
+
+    const questions = [
+      '1. ¿Qué significa para mí la transformación personal?',
+      '2. ¿Qué cambios positivos reconozco en mí en los últimos años?',
+      '3. ¿Qué hábitos, pensamientos o actitudes necesito soltar para seguir avanzando?',
+      '4. ¿Cómo imagino mi vida si completo este proceso de transformación?',
+      '5. ¿Qué pequeña acción puedo realizar esta semana para acercarme a la felicidad que deseo?'
+    ];
+
+    let body = `TALLER PRÁCTICO – CAPÍTULO 2: PARA REFLEXIONAR\n`;
+    body += `Nombre: ${name}\nFecha: ${date}\n\n`;
+    questions.forEach((q, idx) => {
+      const ans = document.getElementById('q' + (idx + 1)).value.trim() || '(Sin respuesta)';
+      body += `${q}\nRespuesta: ${ans}\n\n`;
+    });
+    return { name, date, body };
+  }
+
+  function sendEmail() {
+    const data = buildSummary();
+    if (!data) return;
+    const subject = encodeURIComponent(`Taller Capítulo 2: Para Reflexionar - ${data.name}`);
+    const body = encodeURIComponent(data.body);
+    window.location.href = `mailto:docangelica2411@gmail.com?subject=${subject}&body=${body}`;
+  }
+
+  function sendWhatsApp() {
+    const data = buildSummary();
+    if (!data) return;
+    const msg = encodeURIComponent(`Hola Angélica ✨, soy *${data.name}* (${data.date}). Ya completé mi *Taller Práctico – Capítulo 2: Para Reflexionar* y te lo acabo de enviar al correo.\n\n${data.body}`);
+    window.open(`https://wa.me/573004219017?text=${msg}`, '_blank');
+  }
+
+  function resetForm() {
+    if (!confirm('¿Deseas borrar tus respuestas actuales para empezar de nuevo?')) return;
+    ['q1', 'q2', 'q3', 'q4', 'q5'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    localStorage.removeItem(STORAGE_KEY);
+    updateProgress();
+    stopSpeech();
+  }
+
+  loadSaved();
+</script>
+</body>
+</html>
